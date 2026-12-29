@@ -1,0 +1,96 @@
+/* Page d'arrivée des QR codes : pensée pour le téléphone, 560 px au plus. */
+.scan-page { width: 100%; max-width: 560px; margin: 0 auto; flex: 1; background: var(--color-paper); color: var(--color-ink); line-height: 1.45; overflow: hidden; }
+.scan-head { padding: 24px 24px 0; }
+.scan-logo { display: inline-flex; align-items: center; gap: 12px; }
+.scan-logo path { fill: var(--color-brand); stroke: var(--color-brand); stroke-width: 8; }
+.scan-logoText { border-left: 1px solid #0a0a0a33; padding-left: 12px; font-family: var(--font-logo); line-height: 1.2; animation-delay: .5s; }
+.scan-logoText > span { display: block; }
+.scan-logoName { font-weight: 600; font-size: 16px; letter-spacing: .08em; }
+.scan-logoSub { font-size: 10px; letter-spacing: .25em; }
+.scan-logoSince { font-family: var(--font-hand); font-size: 15px; }
+.scan-title { margin: 20px 0; font-family: var(--font-serif); font-weight: 500; font-size: clamp(32px, 9.2vw, 44px); line-height: 1.08; letter-spacing: -.02em; }
+.scan-title span { display: block; animation-delay: .15s; }
+.scan-title span + span { animation-delay: .3s; }
+.scan-film { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #6fa8dc; }
+
+.scan-contact { padding: 24px 24px 0; display: flex; flex-direction: column; gap: 12px; }
+.scan-team { border-radius: 22px; background: var(--color-brand); color: #fff; padding: 18px 20px 6px; animation-delay: .6s; }
+.scan-teamTitle { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; font-weight: 700; font-size: 20px; color: #fff; }
+.scan-bell { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--color-brand); display: grid; place-items: center; }
+.scan-wave { position: absolute; inset: 0; border-radius: 50%; border: 6px solid #fff; animation: scan-wave 2.2s ease-out infinite; }
+.scan-ring { position: relative; animation: scan-ring 2.2s ease-in-out infinite; }
+.scan-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; border-top: 1px solid #ffffff40; color: #fff; }
+.scan-call { flex: 1; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #fff; }
+.scan-chat { flex: none; width: 44px; height: 44px; margin-left: 4px; border-radius: 50%; background: #fff; color: var(--color-brand); display: grid; place-items: center; }
+.scan-phone { white-space: nowrap; font-weight: 600; font-size: clamp(17px, 5.4vw, 21px); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.scan-address { font-weight: 600; font-size: clamp(12px, 3.6vw, 17px); }
+.scan-action { font-weight: 500; font-size: 15px; }
+@media (max-width: 349px) { .scan-row .scan-action { display: none; } }
+.scan-whatsapp { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 20px; border-radius: 18px; background: var(--color-ink); color: #fff; animation-delay: .75s; }
+.scan-whatsapp > span > span { display: block; }
+.scan-whatsappName { font-weight: 700; font-size: 19px; }
+.scan-whatsappHint { font-size: 15px; }
+.scan-reserve { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 12px 20px; border-radius: 18px; border: 1.5px solid var(--color-ink); font-weight: 600; font-size: 17px; animation-delay: .9s; }
+.scan-arrow { animation: scan-nudge 1.6s ease-in-out infinite; }
+
+.scan-section { padding: 44px 24px 0; }
+.scan-h2, .scan-h2Large, .scan-tourTitle { font-family: var(--font-serif); font-weight: 500; }
+.scan-h2 { margin-bottom: 16px; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+.scan-h2Large { margin-bottom: 16px; font-size: 34px; line-height: 1.08; letter-spacing: -.02em; }
+.scan-networks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.scan-network { position: relative; aspect-ratio: 5 / 9; border-radius: 20px; overflow: hidden; background: var(--color-ink); color: #fff; }
+.scan-network:nth-child(2) .scan-breathe { animation-delay: -3s; }
+.scan-network:nth-child(3) .scan-breathe { animation-delay: -6s; }
+.scan-network:nth-child(2) .scan-hop { animation-delay: .25s; }
+.scan-network:nth-child(3) .scan-hop { animation-delay: .5s; }
+.scan-shade { position: absolute; inset: 0; background: linear-gradient(#0a0a0a00 30%, #0a0a0ae6 78%); }
+.scan-networkBody { position: absolute; inset: auto 0 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.scan-hop { width: 52px; height: 52px; border-radius: 50%; background: var(--color-brand); display: grid; place-items: center; animation: scan-hop 2.4s ease-in-out infinite; }
+.scan-networkName { font-weight: 700; font-size: 16px; }
+.scan-follow { padding: 7px 16px; border-radius: 999px; background: #fff; color: var(--color-ink); font-weight: 700; font-size: 14px; }
+.scan-breathe { object-fit: cover; animation: scan-breathe 9s ease-in-out infinite alternate; }
+
+.scan-tour { margin-top: 44px; padding: 32px 0 28px; background: var(--color-ink); color: #fff; }
+.scan-tourHead { padding: 0 24px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.scan-tourTitle { color: #fff; font-size: 27px; line-height: 1.1; letter-spacing: -.02em; }
+.scan-tourLead { margin-top: 8px; font-size: 15px; color: #d6d6d6; }
+.scan-badge { flex: none; }
+.scan-spin { transform-origin: 50% 50%; animation: scan-spin 14s linear infinite; }
+.scan-pano { position: relative; aspect-ratio: 1; overflow: hidden; background: #2a231b 60% 50% / cover; }
+.scan-pano canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.scan-hint { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: #0a0a0acc; font-size: 14px; font-weight: 500; pointer-events: none; }
+.scan-tourFoot { padding: 20px 24px 0; }
+.scan-launch { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 12px 22px; border-radius: 18px; background: #fff; color: var(--color-ink); font-weight: 700; font-size: 18px; }
+.scan-launch .scan-arrow { color: var(--color-brand); }
+
+.scan-residences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scan-residence { display: flex; flex-direction: column; gap: 10px; font-weight: 600; font-size: 17px; }
+.scan-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 16px; }
+.scan-place { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px; background: var(--color-ivory); }
+.scan-pin { flex: none; color: var(--color-brand); animation: scan-bob 1.8s ease-in-out infinite; }
+.scan-placeText { flex: 1; }
+.scan-placeText > span { display: block; }
+.scan-placeName { font-weight: 600; font-size: 17px; }
+.scan-placeHours { font-size: 15px; color: var(--color-graphite); }
+.scan-route { font-weight: 600; font-size: 15px; color: var(--color-brand); }
+.scan-save { display: flex; align-items: center; justify-content: center; min-height: 60px; margin-top: 24px; border-radius: 18px; background: var(--color-ivory); font-weight: 600; font-size: 17px; }
+.scan-signature { padding: 36px 24px 40px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 21px; color: var(--color-ink); }
+
+.scan-rise { animation-name: scan-rise; animation-duration: .8s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); animation-fill-mode: both; }
+.scan-trace { stroke-dasharray: 1; animation: scan-trace 1.6s ease-out both; }
+@supports (animation-timeline: view()) {
+  .scan-reveal { animation: scan-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
+@keyframes scan-rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes scan-trace { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } }
+@keyframes scan-wave { from { transform: scale(1); opacity: .55; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes scan-ring { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(-14deg); } 16%, 32% { transform: rotate(14deg); } }
+@keyframes scan-nudge { 50% { transform: translateX(7px); } }
+@keyframes scan-breathe { to { transform: scale(1.14); } }
+@keyframes scan-bob { 50% { transform: translateY(-6px); } }
+@keyframes scan-hop { 0%, 45%, 100% { transform: none; } 15% { transform: translateY(-9px) scale(1.06); } 30% { transform: scale(.97); } }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .scan-page *, .scan-page { animation: none; }
+  .scan-wave { display: none; }
+}

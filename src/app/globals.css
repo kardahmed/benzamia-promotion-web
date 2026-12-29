@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./scan/scan.css";
 
 /*
   Design system BENZAMIA Promotion — tokens centralisés.
