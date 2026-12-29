@@ -12,6 +12,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Hostinger : les processus enfants de Turbopack (PostCSS) ne démarrent plus.
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
