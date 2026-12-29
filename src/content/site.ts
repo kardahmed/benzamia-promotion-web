@@ -94,14 +94,14 @@ export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
  * affiché : aucun bouton mort en ligne.
  */
 export const social = {
-  facebook: "",
-  instagram: "",
-  tiktok: "",
+  facebook: "https://www.facebook.com/benzamia.promotion/",
+  instagram: "https://www.instagram.com/benzamia.promotion/",
+  tiktok: "https://www.tiktok.com/@benzamiapromotion",
 } as const satisfies Record<"facebook" | "instagram" | "tiktok", string>;
 
 export const whatsapp = {
-  /** Numéro international, ex. « +213 5XX XX XX XX ». Vide = bouton masqué. */
-  number: "",
+  /** Numéro du bouton principal. Les trois numéros de `contact.phones` ont WhatsApp. */
+  number: "+213 561 73 97 62",
   message: "Bonjour, je voudrais des informations sur vos appartements à Chlef.",
 } as const;
 

@@ -86,6 +86,15 @@ const stroke = {
   "aria-hidden": true,
 } as const;
 
+function WhatsappPaths() {
+  return (
+    <>
+      <path d="M3.5 20.5l1.3-4.4A8.8 8.8 0 1 1 8 19.3z" />
+      <path d="M9 8.2c-.3 3.5 3 6.8 6.6 6.8l.9-1.7-2-1.1-1 .8a5 5 0 0 1-2.3-2.3l.8-1-1-2z" />
+    </>
+  );
+}
+
 function Arrow() {
   return (
     <svg {...stroke} width={20} height={20} className={s.arrow}>
@@ -136,10 +145,21 @@ export default function ScanPage() {
             Parlez à notre équipe
           </p>
           {contact.phones.map((phone) => (
-            <a key={phone} href={telHref(phone)} className={s.row}>
-              <span className={s.phone}>{localPhone(phone)}</span>
-              <span className={s.action}>Appeler</span>
-            </a>
+            <div key={phone} className={s.row}>
+              <a href={telHref(phone)} className={s.call}>
+                <span className={s.phone}>{localPhone(phone)}</span>
+                <span className={s.action}>Appeler</span>
+              </a>
+              <a
+                href={whatsappHref(phone) ?? undefined}
+                className={s.chat}
+                aria-label={`Écrire sur WhatsApp au ${localPhone(phone)}`}
+              >
+                <svg {...stroke} width={24} height={24}>
+                  <WhatsappPaths />
+                </svg>
+              </a>
+            </div>
           ))}
           <Link href={routes.home} className={s.row}>
             <span className={s.address}>benzamiapromotion.com</span>
@@ -154,8 +174,7 @@ export default function ScanPage() {
         {whatsapp && (
           <a href={whatsapp} className={`${s.whatsapp} ${s.rise}`}>
             <svg {...stroke} width={26} height={26} strokeWidth={1.8}>
-              <path d="M3.5 20.5l1.3-4.4A8.8 8.8 0 1 1 8 19.3z" />
-              <path d="M9 8.2c-.3 3.5 3 6.8 6.6 6.8l.9-1.7-2-1.1-1 .8a5 5 0 0 1-2.3-2.3l.8-1-1-2z" />
+              <WhatsappPaths />
             </svg>
             <span>
               <span className={s.whatsappName}>WhatsApp</span>
