@@ -3,6 +3,7 @@ import { Inter, Montserrat, Caveat, Fraunces } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteChrome } from "@/components/site-chrome";
 import { JsonLd } from "@/components/json-ld";
 import { TagManager, TagManagerNoScript } from "@/components/analytics/tag-manager";
 import { ClickTracking } from "@/components/analytics/click-tracking";
@@ -85,9 +86,13 @@ export default function RootLayout({
         <TagManager />
         <TagManagerNoScript />
         <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
-        <SiteHeader />
+        <SiteChrome>
+          <SiteHeader />
+        </SiteChrome>
         {children}
-        <SiteFooter />
+        <SiteChrome>
+          <SiteFooter />
+        </SiteChrome>
         <ClickTracking />
         <EngagementTracking />
         <MetaPixel />

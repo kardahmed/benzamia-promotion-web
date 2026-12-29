@@ -20,6 +20,8 @@ export const routes = {
   /** Ancre vers la section « BENZAMIA » de l'accueil (plus de page dédiée). */
   benzamia: "/#benzamia",
   contact: "/contact",
+  /** Page de contact rapide, cible des QR codes (voitures, cartes, panneaux). */
+  scan: "/scan",
   mentionsLegales: "/mentions-legales",
   confidentialite: "/politique-de-confidentialite",
   cookies: "/politique-de-cookies",
@@ -86,3 +88,31 @@ export const BOOKING_MIN_LEAD_HOURS = 24;
 
 /** Numéro au format lien `tel:` (chiffres et « + » uniquement). */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
+/**
+ * Réseaux sociaux et WhatsApp affichés sur `/scan`. Un lien vide n'est pas
+ * affiché : aucun bouton mort en ligne.
+ */
+export const social = {
+  facebook: "",
+  instagram: "",
+  tiktok: "",
+} as const satisfies Record<"facebook" | "instagram" | "tiktok", string>;
+
+export const whatsapp = {
+  /** Numéro international, ex. « +213 5XX XX XX XX ». Vide = bouton masqué. */
+  number: "",
+  message: "Bonjour, je voudrais des informations sur vos appartements à Chlef.",
+} as const;
+
+/** Lien wa.me avec message prérempli, ou `null` sans numéro. */
+export function whatsappHref(
+  number: string = whatsapp.number,
+  message: string = whatsapp.message,
+): string | null {
+  const digits = number.replace(/\D/g, "");
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
+}
+
+/** « +213 561 73 97 62 » → « 0561 73 97 62 », la forme lue en Algérie. */
+export const localPhone = (phone: string) => phone.replace(/^\+213\s*/, "0");

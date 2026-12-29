@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/content/legacy-redirects";
+import { qrRedirects } from "./src/content/qr-redirects";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -15,7 +16,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
   async redirects() {
-    return legacyRedirects;
+    return [...legacyRedirects, ...qrRedirects];
   },
 };
 
